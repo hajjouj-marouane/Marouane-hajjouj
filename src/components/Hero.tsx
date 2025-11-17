@@ -2,6 +2,12 @@ import { useEffect, useState } from 'react';
 import { Mail, MapPin, Phone, Github, Linkedin, FileText } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Button } from '@/components/ui/button';
+import Lottie from "lottie-react";
+// Assurez-vous d'avoir installé 'framer-motion'
+import { motion } from "framer-motion"; 
+
+// Vérifiez que ce chemin est correct par rapport à Hero.tsx
+import codingCoffee from "../../public/skills/coding-coffee.json";
 
 export default function Hero() {
   const { t } = useLanguage();
@@ -19,12 +25,12 @@ export default function Hero() {
       <div className="max-w-7xl mx-auto w-full">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           
-          {/* LEFT CONTENT */}
+          {/* LEFT CONTENT (TEXTE ET BOUTONS) */}
           <div
             className={`space-y-6 transition-all duration-1000 ${
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
             }`}
-          ><br />
+          ><br/>
             <p className="text-[#86C232] text-lg font-medium">{t('hero.greeting')}</p>
             <h1 className="text-5xl md:text-6xl font-bold text-white leading-tight">
               {t('hero.name')}
@@ -72,13 +78,7 @@ export default function Hero() {
                 <Mail className="h-5 w-5" />
               </a>
 
-              <a
-                href="https://my-portfolio-delta-amber-75.vercel.app/"
-                target="_blank"
-                className="p-3 bg-[#474B4F] hover:bg-[#86C232] text-white rounded-lg transition-colors"
-              >
-                <FileText className="h-5 w-5" />
-              </a>
+              
 
               <a
                 href="https://github.com/marouanehajjouj"
@@ -98,42 +98,41 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* 
-          ===============================
-          =     RIGHT CONTENT REMOVED    =
-          =     (FULL IMAGE BLOCK)       =
-          ===============================
-          */}
-
-          {/*
-          <div
-            className={`flex justify-center transition-all duration-1000 delay-300 ${
+          {/* RIGHT CONTENT (LOTTIE ANIMATION AND SCROLL BUTTON) */}
+          <div 
+            className={`relative flex flex-col justify-center items-center h-full min-h-[300px] transition-all duration-1000 delay-300 ${
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
             }`}
           >
-            <div className="relative">
+            {/* LOTTIE ANIMATION */}
+          <div className="w-full max-w-md sm:max-w-lg md:max-w-xl">
+  <Lottie animationData={codingCoffee} loop={true} />
+</div>
 
-              <div className="absolute inset-0 bg-[#86C232] rounded-full blur-3xl opacity-20 animate-pulse"></div>
 
-              <div className="absolute inset-0 rounded-full animate-spin-slow">
-                <div className="absolute top-0 left-1/2 w-4 h-4 bg-[#86C232] rounded-full transform -translate-x-1/2 -translate-y-1/2"></div>
-                <div className="absolute bottom-0 left-1/2 w-4 h-4 bg-[#61892F] rounded-full transform -translate-x-1/2 translate-y-1/2"></div>
-              </div>
-
-              <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 rounded-full overflow-hidden border-4 border-[#86C232] shadow-2xl transition-transform duration-500 hover:scale-105 hover:border-[#61892F]">
-
-                <img
-                  src="https://zupimages.net/up/25/46/fv0i.jpeg"
-                  alt="Marouane Hajjouj"
-                  className="w-full h-full object-cover object-center bg-[#474B4F] transition-transform duration-700 hover:scale-110"
-                />
-
-              </div>
-
+            {/* SCROLL DOWN INDICATOR (MOBILE ONLY) */}
+            <div className='absolute bottom-0 w-full flex justify-center mt-8 sm:hidden'>
+              <a
+                onClick={() => {
+                  document.getElementById("about")?.scrollIntoView({
+                    behavior: "smooth",
+                  });
+                }}
+              >
+                <div className='w-[35px] h-[64px] rounded-3xl border-4 border-[#86C232] flex justify-center items-start p-2 cursor-pointer '>
+                  <motion.div
+                    animate={{ y: [0, 24, 0] }}
+                    transition={{
+                      duration: 1.5,
+                      repeat: Infinity,
+                      repeatType: "loop",
+                    }}
+                    className='h-3 w-3 rounded-full bg-[#86C232] mb-1'
+                  ></motion.div>
+                </div>
+              </a>
             </div>
           </div>
-          */}
-
         </div>
 
         {/* INFO CARDS */}
@@ -156,7 +155,6 @@ export default function Hero() {
             <p className="text-gray-400 text-sm">Agadir, Morocco</p>
           </div>
         </div>
-
       </div>
     </section>
   );

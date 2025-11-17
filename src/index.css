@@ -35,11 +35,11 @@
     --radius: 0.5rem;
 
     /* Custom Portfolio Colors */
-    --military-green: #0b0c10; /* très foncé */
-    --lime-green: #1f2833; /* foncé bleu-gris */
-    --dark-bg: #c5c6c7; /* gris clair */
-    --secondary-bg: #66fcf1; /* bleu turquoise vif */
-    --text-gray: #45a29e;
+    --military-green: #61892F; /* très foncé */
+    --lime-green: hsl(85, 59%, 48%); /* foncé bleu-gris */
+    --dark-bg: #474B4F; /* gris clair */
+    --secondary-bg: #474B4F; /* bleu turquoise vif */
+    --text-gray: #6B6E70;
   }
 
   .dark {

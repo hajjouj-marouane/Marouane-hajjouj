@@ -67,7 +67,7 @@ const translations = {
     'cert.js': 'Cisco Certified JavaScript',
     'cert.python': 'Cisco Certified Python',
     'cert.network': 'Cisco Certified Réseaux',
-    'cert.php': 'Cisco Certified PHP',
+    // 'cert.php': 'Cisco Certified PHP',
 
     // Chatbot
     'chat.title': 'Assistant Virtuel',
@@ -139,6 +139,7 @@ const translations = {
     'cert.js': 'Cisco Certified JavaScript',
     'cert.python': 'Cisco Certified Python',
     'cert.network': 'Cisco Certified Networking',
+    // 'cert.php': 'Cisco Certified php',
 
     // Chatbot
     'chat.title': 'Virtual Assistant',
@@ -210,6 +211,7 @@ const translations = {
     'cert.js': 'شهادة سيسكو JavaScript',
     'cert.python': 'شهادة سيسكو Python',
     'cert.network': 'شهادة سيسكو الشبكات',
+    // 'cert.php': 'شهادة سيسكو PHP',
 
     // Chatbot
     'chat.title': 'المساعد الافتراضي',

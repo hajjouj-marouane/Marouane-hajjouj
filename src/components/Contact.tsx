@@ -10,6 +10,7 @@ export default function Contact() {
   const { t } = useLanguage();
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -17,6 +18,9 @@ export default function Contact() {
     message: '',
   });
 
+  const [isSending, setIsSending] = useState(false);
+
+  // Animation apparition
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -34,18 +38,36 @@ export default function Contact() {
     return () => observer.disconnect();
   }, []);
 
+  // 👉 RESET + Envoi mail + Animation
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Create mailto link with form data
-    const mailtoLink = `mailto:Marouanehajjouj530@gmail.com?subject=${encodeURIComponent(
-      formData.subject
-    )}&body=${encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
-    )}`;
-    window.location.href = mailtoLink;
+
+    setIsSending(true);
+
+    setTimeout(() => {
+      const mailtoLink = `mailto:Marouanehajjouj530@gmail.com?subject=${encodeURIComponent(
+        formData.subject
+      )}&body=${encodeURIComponent(
+        `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
+      )}`;
+
+      window.location.href = mailtoLink;
+
+      // 🔥 RESET FORMULAIRE APRÈS ENVOI
+      setFormData({
+        name: '',
+        email: '',
+        subject: '',
+        message: '',
+      });
+
+      setIsSending(false);
+    }, 1500);
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
@@ -86,12 +108,7 @@ export default function Contact() {
       link: 'https://linkedin.com/in/marouane-hajjouj',
       color: '#0077B5',
     },
-    {
-      icon: FileText,
-      name: 'Portfolio',
-      link: 'https://my-portfolio-delta-amber-75.vercel.app/',
-      color: '#86C232',
-    },
+  
   ];
 
   return (
@@ -116,7 +133,7 @@ export default function Contact() {
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12">
-          {/* Contact Information */}
+          {/* LEFT SIDE – Contact Info */}
           <div
             className={`space-y-8 transition-all duration-1000 delay-200 ${
               isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-10'
@@ -144,7 +161,9 @@ export default function Contact() {
                               <Icon className="h-6 w-6 text-[#86C232]" />
                             </div>
                             <div>
-                              <h4 className="text-white font-semibold mb-1">{info.title}</h4>
+                              <h4 className="text-white font-semibold mb-1">
+                                {info.title}
+                              </h4>
                               <p className="text-gray-400 text-sm">{info.value}</p>
                             </div>
                           </div>
@@ -158,7 +177,9 @@ export default function Contact() {
 
             {/* Social Links */}
             <div>
-              <h3 className="text-2xl font-bold text-[#86C232] mb-6">Réseaux Sociaux</h3>
+              <h3 className="text-2xl font-bold text-[#86C232] mb-6">
+                Réseaux Sociaux
+              </h3>
               <div className="flex gap-4">
                 {socialLinks.map((social, index) => {
                   const Icon = social.icon;
@@ -173,14 +194,16 @@ export default function Contact() {
                       <div className="p-4 bg-[#474B4F] hover:bg-[#86C232] border border-[#6B6E70] hover:border-[#86C232] rounded-lg transition-all hover:scale-110 hover:shadow-lg">
                         <Icon className="h-6 w-6 text-gray-300 group-hover:text-white transition-colors" />
                       </div>
-                      <p className="text-xs text-gray-400 text-center mt-2">{social.name}</p>
+                      <p className="text-xs text-gray-400 text-center mt-2">
+                        {social.name}
+                      </p>
                     </a>
                   );
                 })}
               </div>
             </div>
 
-            {/* Map or Additional Info */}
+            {/* Availability */}
             <Card className="bg-[#474B4F] border-[#6B6E70]">
               <CardHeader>
                 <CardTitle className="text-white">Disponibilité</CardTitle>
@@ -192,13 +215,15 @@ export default function Contact() {
                 </p>
                 <div className="flex items-center gap-2">
                   <div className="w-3 h-3 bg-[#86C232] rounded-full animate-pulse"></div>
-                  <span className="text-[#86C232] font-semibold">Disponible pour des projets</span>
+                  <span className="text-[#86C232] font-semibold">
+                    Disponible pour des projets
+                  </span>
                 </div>
               </CardContent>
             </Card>
           </div>
 
-          {/* Contact Form */}
+          {/* RIGHT SIDE – Contact Form */}
           <div
             className={`transition-all duration-1000 delay-400 ${
               isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-10'
@@ -206,10 +231,14 @@ export default function Contact() {
           >
             <Card className="bg-[#474B4F] border-[#6B6E70]">
               <CardHeader>
-                <CardTitle className="text-white text-2xl">Envoyez-moi un message</CardTitle>
+                <CardTitle className="text-white text-2xl">
+                  Envoyez-moi un message
+                </CardTitle>
               </CardHeader>
+
               <CardContent>
                 <form onSubmit={handleSubmit} className="space-y-6">
+                  {/* Name */}
                   <div>
                     <label htmlFor="name" className="block text-gray-300 mb-2 font-medium">
                       Nom
@@ -225,6 +254,7 @@ export default function Contact() {
                     />
                   </div>
 
+                  {/* Email */}
                   <div>
                     <label htmlFor="email" className="block text-gray-300 mb-2 font-medium">
                       Email
@@ -241,6 +271,7 @@ export default function Contact() {
                     />
                   </div>
 
+                  {/* Subject */}
                   <div>
                     <label htmlFor="subject" className="block text-gray-300 mb-2 font-medium">
                       Sujet
@@ -256,6 +287,7 @@ export default function Contact() {
                     />
                   </div>
 
+                  {/* Message */}
                   <div>
                     <label htmlFor="message" className="block text-gray-300 mb-2 font-medium">
                       Message
@@ -272,12 +304,25 @@ export default function Contact() {
                     />
                   </div>
 
+                  {/* Button */}
                   <Button
                     type="submit"
-                    className="w-full bg-[#86C232] hover:bg-[#61892F] text-white py-6 text-lg"
+                    disabled={isSending}
+                    className={`w-full bg-[#86C232] hover:bg-[#61892F] text-white py-6 text-lg 
+                      flex items-center justify-center transition-all duration-300
+                      ${isSending ? 'opacity-80 cursor-not-allowed' : ''}`}
                   >
-                    <Send className="h-5 w-5 mr-2" />
-                    Envoyer le message
+                    {isSending ? (
+                      <div className="flex items-center gap-3">
+                        <div className="w-6 h-6 border-4 border-white border-t-transparent rounded-full animate-spin"></div>
+                        <span>Envoi...</span>
+                      </div>
+                    ) : (
+                      <>
+                        <Send className="h-5 w-5 mr-2" />
+                        Envoyer le message
+                      </>
+                    )}
                   </Button>
                 </form>
               </CardContent>
