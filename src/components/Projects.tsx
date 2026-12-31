@@ -5,6 +5,7 @@ import {
   ExternalLink,
   Github,
   Lock,
+  MapPin,
   Network,
   Shield,
 } from 'lucide-react';
@@ -26,7 +27,12 @@ interface ProjectCopy {
 
 interface ProjectDefinition {
   id: string;
+  /** GitHub repository name */
   repo: string;
+  /** GitHub owner when the repository is not on hajjouj-marouane */
+  owner?: string;
+  /** Live demo URL (replaces the docs button when provided) */
+  demo?: string;
   icon: typeof Shield;
   index: string;
   year: string;
@@ -186,6 +192,58 @@ const projects: ProjectDefinition[] = [
       },
     },
   },
+  {
+    id: 'visitmaroc',
+    repo: 'visitMaroc',
+    owner: 'Reda-Yh',
+    demo: 'https://visitmaroc.vercel.app/',
+    icon: MapPin,
+    index: '04',
+    year: '2025',
+    accent: '#F2A33A',
+    tags: ['HTML5', 'CSS3', 'JavaScript', 'Bootstrap', 'Bootstrap Icons', 'Responsive'],
+    content: {
+      fr: {
+        title: 'VisitMaroc — Site vitrine touristique',
+        tagline: 'HTML5 · CSS3 · JavaScript · Bootstrap · Design responsive',
+        description:
+          "Site web multi-pages dédié à la promotion du tourisme au Maroc : destinations populaires, actualités, patrimoine et monuments historiques, transports et espace contact. Réalisé en équipe de quatre membres avec une interface responsive et des contenus générés dynamiquement en JavaScript.",
+        highlights: [
+          'Six pages complètes : accueil, destinations, actualités & patrimoine, transport, à propos, contact',
+          'Composants Bootstrap et icônes Bootstrap Icons pour une interface responsive',
+          'Rendu dynamique des destinations populaires et des actualités via JavaScript',
+          'Projet d’équipe (4 membres) versionné sur GitHub et déployé sur Vercel',
+        ],
+        category: 'Développement Web',
+      },
+      en: {
+        title: 'VisitMaroc — Tourism Showcase Website',
+        tagline: 'HTML5 · CSS3 · JavaScript · Bootstrap · Responsive design',
+        description:
+          'Multi-page website promoting tourism in Morocco: popular destinations, news, heritage and historical monuments, transport and a contact section. Built by a four-member team with a responsive interface and content rendered dynamically in JavaScript.',
+        highlights: [
+          'Six complete pages: home, destinations, news & heritage, transport, about, contact',
+          'Bootstrap components and Bootstrap Icons for a responsive interface',
+          'Dynamic rendering of popular destinations and news through JavaScript',
+          'Team project (4 members) versioned on GitHub and deployed on Vercel',
+        ],
+        category: 'Web Development',
+      },
+      ar: {
+        title: 'VisitMaroc — موقع سياحي تعريفي',
+        tagline: 'HTML5 · CSS3 · JavaScript · Bootstrap · تصميم متجاوب',
+        description:
+          'موقع متعدد الصفحات للترويج للسياحة في المغرب: الوجهات الشهيرة، الأخبار، التراث والمعالم التاريخية، النقل وقسم الاتصال. أُنجز ضمن فريق من أربعة أعضاء بواجهة متجاوبة ومحتوى يُعرض ديناميكياً باستخدام JavaScript.',
+        highlights: [
+          'ست صفحات كاملة: الرئيسية، الوجهات، الأخبار والتراث، النقل، من نحن، الاتصال',
+          'مكونات Bootstrap وأيقونات Bootstrap Icons لواجهة متجاوبة',
+          'عرض ديناميكي للوجهات الشهيرة والأخبار عبر JavaScript',
+          'مشروع جماعي (4 أعضاء) محفوظ على GitHub ومنشور على Vercel',
+        ],
+        category: 'تطوير الويب',
+      },
+    },
+  },
 ];
 
 const GITHUB_PROFILE = 'https://github.com/hajjouj-marouane';
@@ -213,11 +271,11 @@ export default function Projects() {
           subtitle={t('projects.subtitle')}
         />
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+        <div className="grid gap-6 md:grid-cols-2 lg:gap-7">
           {projects.map((project, index) => {
             const Icon = project.icon;
             const text = project.content[lang] || project.content.fr;
-            const repoUrl = `${GITHUB_PROFILE}/${project.repo}`;
+            const repoUrl = `https://github.com/${project.owner ?? 'hajjouj-marouane'}/${project.repo}`;
 
             return (
               <motion.div
@@ -305,12 +363,12 @@ export default function Projects() {
                         className="flex-1 border-[#86C232]/70 bg-transparent text-[#86C232] hover:bg-[#86C232] hover:text-[#14181b]"
                       >
                         <a
-                          href={`${repoUrl}/blob/main/README.md`}
+                          href={project.demo ?? `${repoUrl}/blob/main/README.md`}
                           target="_blank"
                           rel="noopener noreferrer"
                         >
                           <ExternalLink className="mr-2 h-4 w-4" />
-                          {t('projects.docs')}
+                          {project.demo ? t('projects.demo') : t('projects.docs')}
                         </a>
                       </Button>
                     </div>

@@ -81,7 +81,7 @@ export default function Hero() {
   const stats = [
     { value: 3, label: t('hero.stat.internships') },
     { value: 6, label: t('hero.stat.certifications') },
-    { value: 3, label: t('hero.stat.projects') },
+    { value: 4, label: t('hero.stat.projects') },
     { value: TOTAL_TOOLS, label: t('hero.stat.technologies') },
   ];
 

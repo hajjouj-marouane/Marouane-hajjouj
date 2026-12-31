@@ -1,20 +1,11 @@
 import { motion } from 'framer-motion';
-import { CheckCircle2, Clock, Heart, Network, Target, Users, Wrench, Zap } from 'lucide-react';
+import { CheckCircle2, Clock, Heart, Network, Target, Users, Zap } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Card, CardContent } from '@/components/ui/card';
 import { EASE, Reveal, SectionHeading } from '@/components/fx';
 
 export default function Skills() {
   const { t } = useLanguage();
-
-  const technicalSkills = [
-    { name: 'React', img: '/skills/react.png', level: 90 },
-    { name: 'Laravel', img: '/skills/laravel.png', level: 85 },
-    { name: 'Angular', img: '/skills/angular.png', level: 80 },
-    { name: 'Java', img: '/skills/java.png', level: 75 },
-    { name: 'Flutter', img: '/skills/flutter.png', level: 85 },
-    { name: 'Python', img: '/skills/phyton.png', level: 80 },
-  ];
 
   const practices = [
     { name: t('skills.practice.agile'), icon: Zap },
@@ -45,61 +36,6 @@ export default function Skills() {
           title={t('skills.title')}
           subtitle={t('skills.subtitle')}
         />
-
-        {/* Frameworks */}
-        <div className="mb-16">
-          <Reveal>
-            <div className="mb-8 flex items-center justify-center gap-3">
-              <Wrench className="h-5 w-5 text-[#86C232]" />
-              <h3 className="text-2xl font-bold text-[#86C232]">{t('skills.frameworks')}</h3>
-            </div>
-          </Reveal>
-
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {technicalSkills.map((skill, index) => (
-              <motion.div
-                key={skill.name}
-                initial={{ opacity: 0, y: 26 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.5, delay: index * 0.06, ease: EASE }}
-                whileHover={{ y: -6 }}
-                className="h-full"
-              >
-                <Card className="group h-full border-[#6B6E70]/70 bg-[#474B4F]/85 transition-colors duration-300 hover:border-[#86C232] hover:shadow-lg hover:shadow-[#86C232]/10">
-                  <CardContent className="p-6">
-                    <div className="mb-5 flex items-center gap-4">
-                      <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#86C232]/30 to-[#61892F]/20 p-2 shadow-lg shadow-[#86C232]/10 transition-transform duration-500 group-hover:rotate-3 group-hover:scale-105">
-                        <div className="flex h-full w-full items-center justify-center rounded-full border border-[#86C232]/40 bg-white p-2 shadow-inner shadow-black/30">
-                          <img
-                            src={skill.img}
-                            alt={skill.name}
-                            loading="lazy"
-                            className="h-full w-full object-contain"
-                          />
-                        </div>
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <h4 className="text-lg font-semibold text-white">{skill.name}</h4>
-                        <p className="mt-0.5 text-sm text-gray-400">{skill.level}%</p>
-                      </div>
-                    </div>
-
-                    <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#222629]">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        whileInView={{ width: `${skill.level}%` }}
-                        viewport={{ once: true, amount: 0.6 }}
-                        transition={{ duration: 1.1, delay: 0.15 + index * 0.05, ease: EASE }}
-                        className="h-full rounded-full bg-gradient-to-r from-[#61892F] to-[#86C232]"
-                      />
-                    </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
-          </div>
-        </div>
 
         {/* Pratiques */}
         <div className="mb-16">

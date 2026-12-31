@@ -2,25 +2,13 @@ import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   Activity,
-  Braces,
   Bug,
   Code2,
-  Container,
   Database,
-  FileCode2,
-  GitBranch,
   Layers,
   Link2,
-  Lock,
   Network,
-  PanelsTopLeft,
-  Radar,
   Router,
-  ScanSearch,
-  Send,
-  Server,
-  Shield,
-  ShieldAlert,
   ShieldCheck,
   type LucideIcon,
 } from 'lucide-react';
@@ -43,7 +31,10 @@ interface Tool {
   icon: LucideIcon;
   color: string;
   hint: LocalizedText;
-  img?: string;
+  /** Real brand logo(s) served from /public/tools. When absent, the Lucide icon is used. */
+  logos?: string[];
+  /** Wider tile for horizontal logos (e.g. Nmap). */
+  wide?: boolean;
 }
 
 const tools: Tool[] = [
@@ -51,29 +42,33 @@ const tools: Tool[] = [
   {
     name: 'pfSense',
     category: 'network',
-    icon: Shield,
-    color: '#E06C75',
+    icon: ShieldCheck,
+    color: '#D94F4F',
+    logos: ['/tools/pfsense.svg'],
     hint: { fr: 'Pare-feu & routage', en: 'Firewall & routing', ar: 'جدار ناري وتوجيه' },
   },
   {
     name: 'OPNsense',
     category: 'network',
     icon: ShieldCheck,
-    color: '#F2A33A',
+    color: '#F2500D',
+    logos: ['/tools/opnsense.svg'],
     hint: { fr: 'Pare-feu & filtrage', en: 'Firewall & filtering', ar: 'جدار ناري وتصفية' },
   },
   {
     name: 'Proxmox VE',
     category: 'network',
-    icon: Server,
+    icon: Network,
     color: '#E57000',
+    logos: ['/tools/proxmox.svg'],
     hint: { fr: 'Virtualisation de serveurs', en: 'Server virtualization', ar: 'محاكاة الخوادم افتراضياً' },
   },
   {
     name: 'ZeroTier',
     category: 'network',
-    icon: Lock,
-    color: '#FFB800',
+    icon: Link2,
+    color: '#FFB441',
+    logos: ['/tools/zerotier.svg'],
     hint: { fr: 'Accès distant privé', en: 'Private remote access', ar: 'وصول بعيد خاص' },
   },
   {
@@ -102,22 +97,26 @@ const tools: Tool[] = [
   {
     name: 'Wazuh',
     category: 'security',
-    icon: ShieldAlert,
+    icon: ShieldCheck,
     color: '#3AAED8',
+    logos: ['/tools/wazuh.svg'],
     hint: { fr: 'SIEM & détection des menaces', en: 'SIEM & threat detection', ar: 'SIEM وكشف التهديدات' },
   },
   {
     name: 'Nmap',
     category: 'security',
-    icon: Radar,
-    color: '#86C232',
+    icon: Network,
+    color: '#4B3B8F',
+    logos: ['/tools/nmap.png'],
+    wide: true,
     hint: { fr: 'Découverte & cartographie', en: 'Discovery & service mapping', ar: 'الاستكشاف ورسم الخرائط' },
   },
   {
     name: 'OpenVAS',
     category: 'security',
-    icon: ScanSearch,
+    icon: Bug,
     color: '#3BA55C',
+    logos: ['/tools/openvas.svg'],
     hint: { fr: 'Analyse de vulnérabilités', en: 'Vulnerability scanning', ar: 'تحليل الثغرات' },
   },
   {
@@ -141,35 +140,39 @@ const tools: Tool[] = [
     category: 'dev',
     icon: Code2,
     color: '#61DAFB',
-    img: '/skills/react.png',
+    logos: ['/tools/react.svg'],
     hint: { fr: 'Interfaces dynamiques', en: 'Dynamic user interfaces', ar: 'واجهات تفاعلية' },
   },
   {
     name: 'JavaScript',
     category: 'dev',
-    icon: Braces,
+    icon: Code2,
     color: '#F7DF1E',
+    logos: ['/tools/javascript.svg'],
     hint: { fr: 'Logique front-end', en: 'Front-end logic', ar: 'منطق الواجهة الأمامية' },
   },
   {
     name: 'HTML5',
     category: 'dev',
-    icon: FileCode2,
+    icon: Code2,
     color: '#E34F26',
+    logos: ['/tools/html5.svg'],
     hint: { fr: 'Structure des pages web', en: 'Web page structure', ar: 'هيكلة صفحات الويب' },
   },
   {
     name: 'CSS3',
     category: 'dev',
-    icon: PanelsTopLeft,
+    icon: Code2,
     color: '#1572B6',
+    logos: ['/tools/css3.svg'],
     hint: { fr: 'Mise en page & design', en: 'Layout & styling', ar: 'التنسيق والتصميم' },
   },
   {
     name: 'Node.js',
     category: 'dev',
-    icon: Server,
+    icon: Code2,
     color: '#68A063',
+    logos: ['/tools/nodejs.svg'],
     hint: { fr: 'Back-end & API', en: 'Back-end & APIs', ar: 'الواجهة الخلفية وAPI' },
   },
   {
@@ -184,7 +187,7 @@ const tools: Tool[] = [
     category: 'dev',
     icon: Code2,
     color: '#FF2D20',
-    img: '/skills/laravel.png',
+    logos: ['/tools/laravel.svg'],
     hint: { fr: 'Applications PHP', en: 'PHP applications', ar: 'تطبيقات PHP' },
   },
   {
@@ -192,7 +195,7 @@ const tools: Tool[] = [
     category: 'dev',
     icon: Code2,
     color: '#DD0031',
-    img: '/skills/angular.png',
+    logos: ['/tools/angular.svg'],
     hint: { fr: 'SPA & TypeScript', en: 'SPAs & TypeScript', ar: 'تطبيقات SPA وTypeScript' },
   },
   {
@@ -200,7 +203,7 @@ const tools: Tool[] = [
     category: 'dev',
     icon: Code2,
     color: '#F89820',
-    img: '/skills/java.png',
+    logos: ['/tools/java.svg'],
     hint: { fr: 'Applications orientées objet', en: 'Object-oriented applications', ar: 'تطبيقات كائنية التوجه' },
   },
   {
@@ -208,7 +211,7 @@ const tools: Tool[] = [
     category: 'dev',
     icon: Code2,
     color: '#54C5F8',
-    img: '/skills/flutter.png',
+    logos: ['/tools/flutter.svg'],
     hint: { fr: 'Applications mobiles', en: 'Mobile applications', ar: 'تطبيقات الهاتف المحمول' },
   },
   {
@@ -216,8 +219,16 @@ const tools: Tool[] = [
     category: 'dev',
     icon: Code2,
     color: '#3776AB',
-    img: '/skills/phyton.png',
+    logos: ['/tools/python.svg'],
     hint: { fr: 'Scripts & automatisation', en: 'Scripting & automation', ar: 'البرمجة والأتمتة' },
+  },
+  {
+    name: 'Bootstrap',
+    category: 'dev',
+    icon: Code2,
+    color: '#7952B3',
+    logos: ['/tools/bootstrap.svg'],
+    hint: { fr: 'Interfaces responsives', en: 'Responsive interfaces', ar: 'واجهات متجاوبة' },
   },
 
   // Données & Outils
@@ -226,6 +237,7 @@ const tools: Tool[] = [
     category: 'data',
     icon: Database,
     color: '#47A248',
+    logos: ['/tools/mongodb.svg'],
     hint: { fr: 'Base NoSQL orientée documents', en: 'Document NoSQL database', ar: 'قاعدة بيانات NoSQL وثائقية' },
   },
   {
@@ -233,6 +245,7 @@ const tools: Tool[] = [
     category: 'data',
     icon: Database,
     color: '#4479A1',
+    logos: ['/tools/mysql.svg'],
     hint: { fr: 'Bases de données relationnelles', en: 'Relational databases', ar: 'قواعد البيانات العلائقية' },
   },
   {
@@ -245,22 +258,25 @@ const tools: Tool[] = [
   {
     name: 'Postman',
     category: 'data',
-    icon: Send,
+    icon: Link2,
     color: '#FF6C37',
+    logos: ['/tools/postman.svg'],
     hint: { fr: 'Tests & validation d’API', en: 'API testing & validation', ar: 'اختبار واجهات API والتحقق منها' },
   },
   {
     name: 'Docker',
     category: 'data',
-    icon: Container,
+    icon: Database,
     color: '#2496ED',
+    logos: ['/tools/docker.svg'],
     hint: { fr: 'Conteneurisation', en: 'Containerization', ar: 'الحاويات والنشر' },
   },
   {
     name: 'Git & GitHub',
     category: 'data',
-    icon: GitBranch,
+    icon: Code2,
     color: '#F05032',
+    logos: ['/tools/git.svg', '/tools/github.svg'],
     hint: { fr: 'Versioning & collaboration', en: 'Version control & collaboration', ar: 'إدارة الإصدارات والتعاون' },
   },
 ];
@@ -275,6 +291,23 @@ const CATEGORY_META: Record<CategoryId, { key: string; color: string; icon: Luci
 };
 
 const FILTERS: FilterId[] = ['all', 'network', 'security', 'dev', 'data'];
+
+function LogoTile({ src, name, wide, small }: { src: string; name: string; wide?: boolean; small?: boolean }) {
+  const sizeClass = small ? 'h-12 w-12 p-1.5' : wide ? 'h-14 w-20 p-1.5' : 'h-14 w-14 p-2';
+  return (
+    <div
+      className={`flex shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white shadow-inner shadow-black/25 ring-1 ring-black/5 ${sizeClass}`}
+    >
+      <img
+        src={src}
+        alt={`Logo ${name}`}
+        loading="lazy"
+        decoding="async"
+        className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-110"
+      />
+    </div>
+  );
+}
 
 export default function Tools() {
   const { t, language } = useLanguage();
@@ -294,7 +327,7 @@ export default function Tools() {
   return (
     <section id="tools" className="relative overflow-hidden bg-[#222629] py-24 px-4 sm:px-6 lg:px-8">
       {/* decorative glows */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <div className="absolute -left-40 top-1/3 h-96 w-96 rounded-full bg-[#61892F]/15 blur-3xl" />
         <div className="absolute -right-32 bottom-10 h-96 w-96 rounded-full bg-[#86C232]/10 blur-3xl" />
       </div>
@@ -376,21 +409,24 @@ export default function Tools() {
                       }}
                     />
                     <div className="relative flex items-start justify-between gap-2">
-                      {tool.img ? (
-                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white p-2 shadow-inner shadow-black/20">
-                          <img
-                            src={tool.img}
-                            alt={tool.name}
-                            loading="lazy"
-                            className="h-full w-full object-contain"
-                          />
+                      {tool.logos ? (
+                        <div className="flex shrink-0 items-center gap-1.5">
+                          {tool.logos.map((logo) => (
+                            <LogoTile
+                              key={logo}
+                              src={logo}
+                              name={tool.name}
+                              wide={tool.wide}
+                              small={tool.logos!.length > 1}
+                            />
+                          ))}
                         </div>
                       ) : (
                         <div
-                          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/5"
+                          className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-white/5"
                           style={{ backgroundColor: `${tool.color}1f` }}
                         >
-                          <Icon className="h-6 w-6" style={{ color: tool.color }} />
+                          <Icon className="h-7 w-7" style={{ color: tool.color }} />
                         </div>
                       )}
                       <span
@@ -424,12 +460,24 @@ export default function Tools() {
             {marqueeTools.map((tool, index) => (
               <span
                 key={`${tool.name}-${index}`}
-                className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-[#6B6E70]/50 bg-[#474B4F]/50 px-4 py-2 text-sm text-gray-300"
+                className="inline-flex items-center gap-2.5 whitespace-nowrap rounded-full border border-[#6B6E70]/50 bg-[#474B4F]/50 py-1.5 pl-2 pr-4 text-sm text-gray-300"
               >
-                <span
-                  className="h-1.5 w-1.5 rounded-full"
-                  style={{ backgroundColor: tool.color }}
-                />
+                {tool.logos ? (
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white p-1">
+                    <img
+                      src={tool.logos[0]}
+                      alt=""
+                      aria-hidden="true"
+                      loading="lazy"
+                      className="h-full w-full object-contain"
+                    />
+                  </span>
+                ) : (
+                  <span
+                    className="ml-1 h-2 w-2 rounded-full"
+                    style={{ backgroundColor: tool.color }}
+                  />
+                )}
                 {tool.name}
               </span>
             ))}

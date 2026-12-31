@@ -109,10 +109,10 @@ export default function Chatbot() {
     ) {
       return {
         text: isFr
-          ? "J'ai réalisé trois projets académiques complets : un laboratoire SIEM avec Wazuh (détection d'intrusions et règles personnalisées), un audit de sécurité d'un laboratoire virtuel avec Nmap et OpenVAS, et SecureTask, une plateforme web Full-Stack sécurisée (React, Express, JWT, Docker, pfSense). Tout est documenté sur GitHub."
+          ? "J'ai réalisé quatre projets : un laboratoire SIEM avec Wazuh (détection d'intrusions et règles personnalisées), un audit de sécurité d'un laboratoire virtuel avec Nmap et OpenVAS, SecureTask, une plateforme web Full-Stack sécurisée (React, Express, JWT, Docker, pfSense), et VisitMaroc, un site vitrine touristique en HTML, CSS, JavaScript et Bootstrap. Tout est documenté sur GitHub."
           : isEn
-          ? 'I have built three complete academic projects: a Wazuh SIEM lab (intrusion detection and custom rules), a virtual lab security audit with Nmap and OpenVAS, and SecureTask, a secure full-stack web platform (React, Express, JWT, Docker, pfSense). Everything is documented on GitHub.'
-          : 'أنجزت ثلاثة مشاريع أكاديمية متكاملة: مختبر SIEM باستخدام Wazuh (كشف التسلل وقواعد مخصصة)، تدقيق أمني لمختبر افتراضي باستخدام Nmap وOpenVAS، ومنصة SecureTask الآمنة (React وExpress وJWT وDocker وpfSense). كل شيء موثق على GitHub.',
+          ? 'I have built four projects: a Wazuh SIEM lab (intrusion detection and custom rules), a virtual lab security audit with Nmap and OpenVAS, SecureTask, a secure full-stack web platform (React, Express, JWT, Docker, pfSense), and VisitMaroc, a tourism showcase website built with HTML, CSS, JavaScript and Bootstrap. Everything is documented on GitHub.'
+          : 'أنجزت أربعة مشاريع: مختبر SIEM باستخدام Wazuh (كشف التسلل وقواعد مخصصة)، تدقيق أمني لمختبر افتراضي باستخدام Nmap وOpenVAS، منصة SecureTask الآمنة (React وExpress وJWT وDocker وpfSense)، وVisitMaroc، موقع سياحي تعريفي بـHTML وCSS وJavaScript وBootstrap. كل شيء موثق على GitHub.',
         link: { href: GITHUB_URL, label: 'GitHub · hajjouj-marouane', icon: 'github' },
       };
     }
