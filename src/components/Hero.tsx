@@ -177,7 +177,7 @@ export default function Hero() {
               <Button
                 asChild
                 size="lg"
-                className="btn-shine h-12 rounded-xl bg-[#86C232] px-6 text-base font-semibold text-[#14181b] shadow-lg shadow-[#86C232]/20 hover:bg-[#9AD13F]"
+                className="btn-shine relative h-12 rounded-xl bg-[#86C232] px-6 text-base font-semibold text-[#14181b] shadow-lg shadow-[#86C232]/20 hover:bg-[#9AD13F]"
               >
                 <a href={CV_PATH} download>
                   <Download className="mr-2 h-5 w-5" />

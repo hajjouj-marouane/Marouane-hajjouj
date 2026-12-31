@@ -253,7 +253,7 @@ export default function Chatbot() {
             transition={{ type: 'spring', stiffness: 300, damping: 20 }}
             onClick={() => setIsOpen(true)}
             aria-label={t('chat.title')}
-            className="btn-shine fixed bottom-4 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#86C232] text-[#14181b] shadow-xl shadow-[#86C232]/25 md:bottom-6 md:right-6"
+            className="fixed bottom-4 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#86C232] text-[#14181b] shadow-lg shadow-[#86C232]/30 ring-4 ring-[#86C232]/20 transition-shadow hover:shadow-xl hover:shadow-[#86C232]/40 md:bottom-6 md:right-6"
           >
             <MessageCircle className="h-6 w-6" />
             <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4">

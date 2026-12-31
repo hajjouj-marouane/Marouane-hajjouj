@@ -200,8 +200,9 @@ section[id] {
     mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
   }
 
+  /* Ne pas définir `position: relative` ici : cela écraserait `fixed`/`absolute`
+     des éléments qui combinent .btn-shine avec ces utilitaires Tailwind. */
   .btn-shine {
-    position: relative;
     overflow: hidden;
   }
 

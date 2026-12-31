@@ -350,7 +350,7 @@ export default function Projects() {
                     <div className="flex flex-col gap-3 pt-2 xl:flex-row">
                       <Button
                         asChild
-                        className="btn-shine flex-1 bg-[#86C232] font-semibold text-[#14181b] hover:bg-[#9AD13F]"
+                        className="btn-shine relative flex-1 bg-[#86C232] font-semibold text-[#14181b] hover:bg-[#9AD13F]"
                       >
                         <a href={repoUrl} target="_blank" rel="noopener noreferrer">
                           <Github className="mr-2 h-4 w-4" />

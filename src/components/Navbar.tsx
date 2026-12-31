@@ -168,7 +168,7 @@ export default function Navbar() {
             <Button
               asChild
               size="sm"
-              className="btn-shine ml-1 h-9 rounded-lg bg-[#86C232] px-4 font-semibold text-[#14181b] hover:bg-[#9AD13F]"
+              className="btn-shine relative ml-1 h-9 rounded-lg bg-[#86C232] px-4 font-semibold text-[#14181b] hover:bg-[#9AD13F]"
             >
               <a href={CV_PATH} download>
                 <Download className="mr-1.5 h-4 w-4" />
@@ -243,7 +243,7 @@ export default function Navbar() {
                 href={CV_PATH}
                 download
                 onClick={() => setIsOpen(false)}
-                className="btn-shine mt-3 flex items-center justify-center gap-2 rounded-lg bg-[#86C232] px-4 py-3 text-sm font-semibold text-[#14181b]"
+                className="btn-shine relative mt-3 flex items-center justify-center gap-2 rounded-lg bg-[#86C232] px-4 py-3 text-sm font-semibold text-[#14181b]"
               >
                 <Download className="h-4 w-4" />
                 {t('hero.downloadCv')}

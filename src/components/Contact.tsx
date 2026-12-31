@@ -170,7 +170,7 @@ export default function Contact() {
                       <div className="mt-4 flex flex-wrap gap-3">
                         <Button
                           asChild
-                          className="btn-shine bg-[#86C232] font-semibold text-[#14181b] hover:bg-[#9AD13F]"
+                          className="btn-shine relative bg-[#86C232] font-semibold text-[#14181b] hover:bg-[#9AD13F]"
                         >
                           <a href={CV_PATH} download>
                             <Download className="mr-2 h-4 w-4" />
@@ -319,7 +319,7 @@ export default function Contact() {
                   <Button
                     type="submit"
                     disabled={isSending}
-                    className={`btn-shine h-12 w-full bg-[#86C232] text-base font-semibold text-[#14181b] transition-all duration-300 hover:bg-[#9AD13F] ${
+                    className={`btn-shine relative h-12 w-full bg-[#86C232] text-base font-semibold text-[#14181b] transition-all duration-300 hover:bg-[#9AD13F] ${
                       isSending ? 'cursor-not-allowed opacity-80' : ''
                     }`}
                   >
