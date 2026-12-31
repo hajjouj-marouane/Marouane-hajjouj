@@ -64,7 +64,7 @@ npm run build
 - **Email**: Marouanehajjouj530@gmail.com
 - **Téléphone**: +212 605006993
 - **Localisation**: Agadir, Maroc
-- **Portfolio**: https://marouane-hajjouj.vercel.app
+- **Portfolio**: https://marouane-hajjouj-portfolio.vercel.app
 - **GitHub**: https://github.com/hajjouj-marouane
 
 ## 🎓 Certifications
