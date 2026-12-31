@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import {
+  ArrowRight,
   CheckCircle2,
   ExternalLink,
-  FolderGit2,
   Github,
   Lock,
   Network,
@@ -12,8 +12,9 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { EASE, SectionHeading } from '@/components/fx';
 
-type Language = 'fr' | 'en' | 'ar';
+type Lang = 'fr' | 'en' | 'ar';
 
 interface ProjectCopy {
   title: string;
@@ -31,7 +32,7 @@ interface ProjectDefinition {
   year: string;
   accent: string;
   tags: string[];
-  content: Record<Language, ProjectCopy>;
+  content: Record<Lang, ProjectCopy>;
 }
 
 const projects: ProjectDefinition[] = [
@@ -91,7 +92,7 @@ const projects: ProjectDefinition[] = [
     icon: Network,
     index: '02',
     year: '2026',
-    accent: '#86C232',
+    accent: '#5BC0EB',
     tags: ['Nmap', 'OpenVAS', 'CVSS 3.1', 'MITRE ATT&CK', 'Python', 'Bash'],
     content: {
       fr: {
@@ -141,7 +142,7 @@ const projects: ProjectDefinition[] = [
     icon: Lock,
     index: '03',
     year: '2026',
-    accent: '#61892F',
+    accent: '#C5F05C',
     tags: ['React', 'TypeScript', 'Express', 'SQLite', 'JWT', 'Docker', 'pfSense'],
     content: {
       fr: {
@@ -187,178 +188,160 @@ const projects: ProjectDefinition[] = [
   },
 ];
 
-const sectionCopy: Record<
-  Language,
-  { eyebrow: string; subtitle: string; code: string; docs: string; project: string }
-> = {
-  fr: {
-    eyebrow: 'Réalisations académiques',
-    subtitle:
-      'Trois projets complets, documentés et versionnés sur GitHub : cybersécurité défensive, audit réseau et développement web sécurisé.',
-    code: 'Code source',
-    docs: 'Documentation',
-    project: 'Projet',
-  },
-  en: {
-    eyebrow: 'Academic work',
-    subtitle:
-      'Three complete, documented and versioned projects on GitHub: defensive cybersecurity, network auditing and secure web development.',
-    code: 'Source code',
-    docs: 'Documentation',
-    project: 'Project',
-  },
-  ar: {
-    eyebrow: 'إنجازات أكاديمية',
-    subtitle:
-      'ثلاثة مشاريع متكاملة وموثقة على GitHub: الأمن السيبراني الدفاعي، التدقيق الشبكي وتطوير الويب الآمن.',
-    code: 'الكود المصدري',
-    docs: 'التوثيق',
-    project: 'مشروع',
-  },
-};
+const GITHUB_PROFILE = 'https://github.com/hajjouj-marouane';
 
 export default function Projects() {
   const { t, language } = useLanguage();
-  const [isVisible, setIsVisible] = useState(false);
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const copy = sectionCopy[language as Language] || sectionCopy.fr;
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) setIsVisible(true);
-      },
-      { threshold: 0.08 }
-    );
-
-    if (sectionRef.current) observer.observe(sectionRef.current);
-    return () => observer.disconnect();
-  }, []);
-
-  const githubBase = 'https://github.com/hajjouj-marouane';
+  const lang = (['fr', 'en', 'ar'].includes(language) ? language : 'fr') as Lang;
 
   return (
     <section
       id="projects"
-      ref={sectionRef}
-      className="min-h-screen py-20 px-4 sm:px-6 lg:px-8 bg-[#222629]"
+      className="relative overflow-hidden bg-[#1d2124] px-4 py-24 sm:px-6 lg:px-8"
     >
-      <div className="max-w-7xl mx-auto">
-        <div
-          className={`text-center mb-16 transition-all duration-1000 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-          }`}
-        >
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#86C232]/15 border border-[#86C232]/40 text-[#86C232] text-sm font-semibold mb-4">
-            <FolderGit2 className="h-4 w-4" />
-            {copy.eyebrow}
-          </span>
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            {t('projects.title')}
-          </h2>
-          <div className="w-24 h-1 bg-[#86C232] mx-auto mb-4"></div>
-          <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-            {copy.subtitle}
-          </p>
-        </div>
+      {/* Décor */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div className="bg-grid bg-grid-fade absolute inset-0 opacity-40" />
+        <div className="absolute -left-32 top-10 h-96 w-96 rounded-full bg-[#86C232]/10 blur-3xl" />
+        <div className="absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-[#61892F]/15 blur-3xl" />
+      </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="relative mx-auto max-w-7xl">
+        <SectionHeading
+          eyebrow={t('projects.eyebrow')}
+          title={t('projects.title')}
+          subtitle={t('projects.subtitle')}
+        />
+
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
           {projects.map((project, index) => {
             const Icon = project.icon;
-            const text = project.content[language as Language] || project.content.fr;
-            const repoUrl = `${githubBase}/${project.repo}`;
+            const text = project.content[lang] || project.content.fr;
+            const repoUrl = `${GITHUB_PROFILE}/${project.repo}`;
+
             return (
-              <div
+              <motion.div
                 key={project.id}
-                style={{ transitionDelay: `${index * 150}ms` }}
-                className={`transition-all duration-1000 ${
-                  isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-                }`}
+                initial={{ opacity: 0, y: 32 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.6, delay: index * 0.12, ease: EASE }}
+                whileHover={{ y: -8 }}
+                className="h-full"
               >
-                <Card className="bg-[#474B4F] border-[#6B6E70] hover:border-[#86C232] transition-all hover:shadow-lg hover:shadow-[#86C232]/20 h-full flex flex-col">
-                  <CardHeader className="pb-4">
-                    <div className="flex items-start justify-between gap-4 mb-4">
+                <Card className="group relative flex h-full flex-col overflow-hidden border-[#6B6E70]/70 bg-[#474B4F]/85 transition-colors duration-300 hover:border-[#86C232] hover:shadow-xl hover:shadow-black/30">
+                  <div
+                    className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-[#61892F] via-[#86C232] to-[#C5F05C] transition-transform duration-500 group-hover:scale-x-100"
+                    aria-hidden="true"
+                  />
+                  <div
+                    className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-30"
+                    style={{ backgroundColor: project.accent }}
+                    aria-hidden="true"
+                  />
+
+                  <CardHeader className="relative pb-4">
+                    <div className="mb-4 flex items-start justify-between gap-4">
                       <div
-                        className="p-3 rounded-lg"
-                        style={{ backgroundColor: `${project.accent}25` }}
+                        className="rounded-xl p-3 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-3"
+                        style={{ backgroundColor: `${project.accent}22` }}
                       >
                         <Icon className="h-7 w-7" style={{ color: project.accent }} />
                       </div>
                       <div className="flex flex-col items-end gap-1.5">
                         <span className="text-xs font-semibold uppercase tracking-widest text-gray-500">
-                          {copy.project} {project.index} · {project.year}
+                          {t('projects.project')} {project.index} · {project.year}
                         </span>
-                        <Badge className="bg-[#222629] text-[#86C232] border border-[#86C232]/40 hover:bg-[#222629]">
+                        <Badge className="border border-[#86C232]/40 bg-[#222629] text-[#86C232] hover:bg-[#222629]">
                           {text.category}
                         </Badge>
                       </div>
                     </div>
-                    <CardTitle className="text-white text-xl leading-snug">
+                    <CardTitle className="text-xl leading-snug text-white">
                       {text.title}
                     </CardTitle>
-                    <p className="text-[#86C232] font-medium text-sm mt-2">{text.tagline}</p>
+                    <p className="mt-2 text-sm font-medium text-[#86C232]">{text.tagline}</p>
                   </CardHeader>
 
-                  <CardContent className="flex flex-col flex-1 gap-5">
-                    <p className="text-gray-300 leading-relaxed text-sm">
-                      {text.description}
-                    </p>
+                  <CardContent className="relative flex flex-1 flex-col gap-5">
+                    <p className="text-sm leading-relaxed text-gray-300">{text.description}</p>
 
                     <ul className="space-y-2.5">
                       {text.highlights.map((highlight) => (
-                        <li key={highlight} className="flex items-start gap-2.5 text-sm text-gray-300">
-                          <CheckCircle2 className="h-4 w-4 text-[#86C232] mt-0.5 shrink-0" />
+                        <li
+                          key={highlight}
+                          className="flex items-start gap-2.5 text-sm text-gray-300"
+                        >
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#86C232]" />
                           <span>{highlight}</span>
                         </li>
                       ))}
                     </ul>
 
-                    <div className="flex flex-wrap gap-2 mt-auto pt-1">
+                    <div className="mt-auto flex flex-wrap gap-2 pt-1">
                       {project.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="px-2.5 py-1 text-xs font-medium rounded-md bg-[#222629] text-gray-300 border border-[#6B6E70]"
+                          className="rounded-md border border-[#6B6E70] bg-[#222629] px-2.5 py-1 text-xs font-medium text-gray-300"
                         >
                           {tag}
                         </span>
                       ))}
                     </div>
 
-                    <div className="flex flex-col xl:flex-row gap-3 pt-2">
+                    <div className="flex flex-col gap-3 pt-2 xl:flex-row">
                       <Button
                         asChild
-                        className="flex-1 bg-[#86C232] hover:bg-[#61892F] text-white"
+                        className="btn-shine flex-1 bg-[#86C232] font-semibold text-[#14181b] hover:bg-[#9AD13F]"
                       >
-                        <a
-                          href={repoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <Github className="h-4 w-4 mr-2" />
-                          {copy.code}
+                        <a href={repoUrl} target="_blank" rel="noopener noreferrer">
+                          <Github className="mr-2 h-4 w-4" />
+                          {t('projects.code')}
                         </a>
                       </Button>
                       <Button
                         asChild
                         variant="outline"
-                        className="flex-1 border-[#86C232] text-[#86C232] hover:bg-[#86C232] hover:text-white bg-transparent"
+                        className="flex-1 border-[#86C232]/70 bg-transparent text-[#86C232] hover:bg-[#86C232] hover:text-[#14181b]"
                       >
                         <a
                           href={`${repoUrl}/blob/main/README.md`}
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <ExternalLink className="h-4 w-4 mr-2" />
-                          {copy.docs}
+                          <ExternalLink className="mr-2 h-4 w-4" />
+                          {t('projects.docs')}
                         </a>
                       </Button>
                     </div>
                   </CardContent>
                 </Card>
-              </div>
+              </motion.div>
             );
           })}
         </div>
+
+        {/* CTA GitHub */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.6 }}
+          transition={{ duration: 0.55, ease: EASE }}
+          className="mt-12 flex justify-center"
+        >
+          <Button
+            asChild
+            variant="outline"
+            size="lg"
+            className="group rounded-xl border-[#6B6E70] bg-[#474B4F]/60 px-6 text-gray-200 hover:border-[#86C232] hover:bg-[#474B4F] hover:text-white"
+          >
+            <a href={GITHUB_PROFILE} target="_blank" rel="noopener noreferrer">
+              <Github className="mr-2 h-5 w-5 text-[#86C232]" />
+              {t('projects.more')}
+              <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </a>
+          </Button>
+        </motion.div>
       </div>
     </section>
   );
