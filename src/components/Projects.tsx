@@ -324,7 +324,7 @@ export default function Projects() {
                       ))}
                     </div>
 
-                    <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                    <div className="flex flex-col xl:flex-row gap-3 pt-2">
                       <Button
                         asChild
                         className="flex-1 bg-[#86C232] hover:bg-[#61892F] text-white"
