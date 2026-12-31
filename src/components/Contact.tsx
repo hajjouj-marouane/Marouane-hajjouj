@@ -99,7 +99,7 @@ export default function Contact() {
     {
       icon: Github,
       name: 'GitHub',
-      link: 'https://github.com/marouanehajjouj',
+      link: 'https://github.com/hajjouj-marouane',
       color: '#333',
     },
     {

@@ -60,7 +60,7 @@ export default function Hero() {
 
               <Button
                 onClick={() => {
-                  document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' });
+                  document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
                 }}
                 variant="outline"
                 className="border-[#86C232] text-[#86C232] hover:bg-[#86C232] hover:text-white px-8 py-6 text-lg"
@@ -81,7 +81,7 @@ export default function Hero() {
               
 
               <a
-                href="https://github.com/marouanehajjouj"
+                href="https://github.com/hajjouj-marouane"
                 target="_blank"
                 className="p-3 bg-[#474B4F] hover:bg-[#86C232] text-white rounded-lg transition-colors"
               >

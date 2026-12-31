@@ -51,6 +51,12 @@ export default function Navbar() {
               {t('nav.experience')}
             </button>
             <button
+              onClick={() => scrollToSection('projects')}
+              className="text-gray-300 hover:text-[#86C232] transition-colors"
+            >
+              {t('nav.projects')}
+            </button>
+            <button
               onClick={() => scrollToSection('skills')}
               className="text-gray-300 hover:text-[#86C232] transition-colors"
             >
@@ -136,6 +142,12 @@ export default function Navbar() {
               className="block w-full text-left px-3 py-2 text-gray-300 hover:text-[#86C232] hover:bg-[#61892F]/20 rounded-md"
             >
               {t('nav.experience')}
+            </button>
+            <button
+              onClick={() => scrollToSection('projects')}
+              className="block w-full text-left px-3 py-2 text-gray-300 hover:text-[#86C232] hover:bg-[#61892F]/20 rounded-md"
+            >
+              {t('nav.projects')}
             </button>
             <button
               onClick={() => scrollToSection('skills')}

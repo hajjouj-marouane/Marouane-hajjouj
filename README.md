@@ -44,7 +44,14 @@ npm run build
 2. **Expérience & Éducation**: Timeline interactive avec expériences professionnelles et parcours académique
 3. **Compétences**: Grille de compétences techniques avec barres de progression
 4. **Chatbot**: Assistant virtuel flottant pour interaction avec les visiteurs
-5. **Navigation**: Menu responsive avec sélecteur de langue
+5. **Projets académiques**: Cartes de présentation des trois projets (SIEM Wazuh, audit de sécurité d'un laboratoire virtuel, plateforme web sécurisée) avec liens vers les dépôts GitHub
+6. **Navigation**: Menu responsive avec sélecteur de langue
+
+## 🔗 Projets académiques
+
+- [wazuh-siem-lab](https://github.com/hajjouj-marouane/wazuh-siem-lab) — Laboratoire SIEM Wazuh : collecte, détection et supervision
+- [virtual-lab-security-audit](https://github.com/hajjouj-marouane/virtual-lab-security-audit) — Audit Nmap / OpenVAS, rapport CVSS et plan de remédiation
+- [secure-fullstack-platform](https://github.com/hajjouj-marouane/secure-fullstack-platform) — SecureTask : plateforme web full-stack sécurisée (React, Express, Docker, pfSense)
 
 ## 🌐 Langues Supportées
 
@@ -57,7 +64,8 @@ npm run build
 - **Email**: Marouanehajjouj530@gmail.com
 - **Téléphone**: +212 605006993
 - **Localisation**: Agadir, Maroc
-- **Portfolio**: https://my-portfolio-delta-amber-75.vercel.app/
+- **Portfolio**: https://marouane-hajjouj.vercel.app
+- **GitHub**: https://github.com/hajjouj-marouane
 
 ## 🎓 Certifications
 

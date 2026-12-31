@@ -13,8 +13,12 @@ const translations = {
     // Navigation
     'nav.home': 'Accueil',
     'nav.experience': 'Expérience',
+    'nav.projects': 'Projets',
     'nav.skills': 'Compétences',
     'nav.contact': 'Contact',
+
+    // Projects Section
+    'projects.title': 'Projets Académiques',
 
     // Hero Section
     'hero.greeting': 'Bonjour, je suis',
@@ -85,8 +89,12 @@ const translations = {
     // Navigation
     'nav.home': 'Home',
     'nav.experience': 'Experience',
+    'nav.projects': 'Projects',
     'nav.skills': 'Skills',
     'nav.contact': 'Contact',
+
+    // Projects Section
+    'projects.title': 'Academic Projects',
 
     // Hero Section
     'hero.greeting': "Hello, I'm",
@@ -157,8 +165,12 @@ const translations = {
     // Navigation
     'nav.home': 'الرئيسية',
     'nav.experience': 'الخبرة',
+    'nav.projects': 'المشاريع',
     'nav.skills': 'المهارات',
     'nav.contact': 'اتصل',
+
+    // Projects Section
+    'projects.title': 'المشاريع الأكاديمية',
 
     // Hero Section
     'hero.greeting': 'مرحبا، أنا',
